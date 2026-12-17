@@ -15,6 +15,14 @@ npm run dev
 
 Open `http://localhost:5173` on the computer running the game. For phones on the same Wi-Fi, open that computer's LAN address on port `5173`; the app uses the same hostname for the game server on port `3001`. Allow both ports through the computer's firewall. For hosted play, configure `VITE_API_URL` to the reachable backend URL and `CLIENT_ORIGIN` to the frontend origin or comma-separated allowed origins.
 
+## Deploy the frontend on Vercel
+
+Import the repository into Vercel and set the project **Root Directory** to `frontend`. The included `frontend/vercel.json` configures `npm ci`, `npm run build`, and `dist` as the output directory. In the Vercel project's environment variables, set `VITE_API_URL` to your backend's public HTTPS origin, such as `https://zanka-api.onrender.com`, for Production (and Preview if needed). Redeploy after changing environment variables because Vite embeds them at build time.
+
+The backend is a separate, long-running Express and Socket.IO server. Deploy `backend` to a Node web-service host that supports Socket.IO/WebSockets, then set its `CLIENT_ORIGIN` to the exact Vercel site origin, such as `https://zanka.vercel.app`. Add exact preview origins too if you want Vercel preview deployments to connect. Although Vercel Functions support WebSockets, this backend uses a standalone listener and in-memory room state; deploying it as a Vercel Function as-is will not work reliably. A server restart clears active rooms.
+
+Before making the site public, protect or disable the unauthenticated category-admin API (`PUT /api/categories`); it can modify the backend's category file.
+
 ## Play
 
 Create or join a room using a temporary name and code. Use **Leave room** in the header or the Zanka logo to return to the home screen and leave the room. The host can set up two to six teams; each team needs at least two players, and every player—including the host—must be assigned to exactly one team before starting. Teams may have different sizes. Select categories with at least five unique words, set a 15 to 180 second timer (60 by default), and start. Teams take turns in order, and each team rotates its describer independently after every team has taken a turn.
