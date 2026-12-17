@@ -35,6 +35,17 @@ html[data-theme="dark"] .hero h1 span{color:#dfb46a}
 html[data-theme="dark"] .hero h1,html[data-theme="dark"] .section-title,html[data-theme="dark"] .play-card h2,html[data-theme="dark"] .roster-heading h2,html[data-theme="dark"] .team-name,html[data-theme="dark"] .word-card h1,html[data-theme="dark"] .guess-card h2,html[data-theme="dark"] .review-heading,html[data-theme="dark"] .waiting-screen h1,html[data-theme="dark"] .waiting-screen h2{color:#f3eddf}
 html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#12211c;border-color:#3a4d40;color:#f1ecdc}
 html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#879286}
+
+.team-pill{padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:#68804c;font-size:9px;font-weight:700;letter-spacing:.7px;white-space:nowrap}
+.guess-progress-status{margin-top:12px;color:#85897e;font-size:9px;letter-spacing:.8px}
+.live-guesses{margin-top:12px;padding:13px 15px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.live-guesses p{margin:8px 0 0;color:var(--ink);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+html[data-theme="dark"] .team-pill,html[data-theme="dark"] .live-guesses{background:#1a2b25;border-color:#34483d;color:#dfb46a}
+@media(max-width:760px){.top-right{gap:8px}.team-pill{max-width:105px;overflow:hidden;text-overflow:ellipsis}.language-switch{display:none}}
+.leave-room-button{padding:8px 10px;border:1px solid #d8d8ce;border-radius:5px;background:var(--paper);color:#8f5148;font-size:9px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.leave-room-button:hover{border-color:#b98277;background:#fff8f5}
+html[data-theme="dark"] .leave-room-button{background:#1a2b25;border-color:#55453c;color:#e5a292}
+@media(max-width:760px){.topbar{height:auto;min-height:68px;flex-wrap:wrap;padding:9px 0;gap:8px}.top-right{flex:1;min-width:0;gap:7px;flex-wrap:wrap;justify-content:flex-end}.room-pill{display:none}.leave-room-button{padding:7px 8px;font-size:8px}}
 html[data-theme="dark"] .secondary{background:#22362d;border-color:#465947;color:#ead9b7}
 html[data-theme="dark"] .primary{background:#d6ad66;border-color:#d6ad66;color:#19261f}
 html[data-theme="dark"] .primary:hover{background:#e7c47e;border-color:#e7c47e}
@@ -46,6 +57,10 @@ html[data-theme="dark"] .category-choice.chosen{background:#26382b;border-color:
 html[data-theme="dark"] .category-choice>small,html[data-theme="dark"] .player-count>span:last-child,html[data-theme="dark"] .team-size,html[data-theme="dark"] .join-share b,html[data-theme="dark"] .word-meta,html[data-theme="dark"] .score-note{color:#a7ad9f}
 html[data-theme="dark"] .team-card-head,html[data-theme="dark"] .award-row{border-color:#34483d}
 html[data-theme="dark"] .player-row,html[data-theme="dark"] .award-word{color:#eee8d8}
+.player-row.offline{opacity:.55}
+.guess-card form{margin-top:14px}
+.guess-card form textarea{margin-top:0}
+.guess-card form .primary{margin-top:10px}
 html[data-theme="dark"] .award-buttons button{background:#12211c;border-color:#405344;color:#e8dfcc}
 html[data-theme="dark"] .award-buttons button.selected{background:#d6ad66;border-color:#d6ad66;color:#19261f}
 html[data-theme="dark"] .timer{background:#26392c;color:#f0ca82}
@@ -110,3 +125,13 @@ html[data-theme="light"] .chair{border-color:#91a995}
 html[data-theme="light"] .chair-b{border-color:#8da899}
 html[data-theme="light"] .caption-mark{background:#cee4d2;color:#315b47}
 .round-progress{margin:0 auto 20px;max-width:480px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:6px}.progress-label{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:1px}.progress-label b{font:600 13px 'Space Grotesk',sans-serif;color:var(--ink)}.progress-track{height:6px;margin-top:9px;overflow:hidden;border-radius:999px;background:#dce7de}.progress-track span{display:block;height:100%;border-radius:inherit;background:#629a78;transition:width .25s ease}html[data-theme="dark"] .progress-track{background:#26392e}html[data-theme="dark"] .progress-track span{background:#83c8a5}.clue-list{display:grid;gap:7px;width:100%;margin:12px 0 4px;text-align:left}.clue-item{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:9px 11px;border:1px solid #dce6de;border-radius:5px;background:#f4f7f3;color:#53685a;font-size:13px}.clue-number{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#e1ebe2;color:#5a7965;font-size:10px;font-weight:700}.clue-item.current{border-color:#68a17d;background:#edf6ef;color:#203d2c}.clue-item.done{color:#78917e}.clue-check,.clue-now{font-size:8px;font-weight:700;letter-spacing:1px;color:#528465}.clue-item.current .clue-number{background:#3d7354;color:#fff}.word-card{padding:23px}.word-card>p{margin:10px 0 16px}.word-card .primary{align-self:center}html[data-theme="dark"] .clue-item{border-color:#30493a;background:#1b2c23;color:#c0d4c5}html[data-theme="dark"] .clue-number{background:#294434;color:#b6d5bd}html[data-theme="dark"] .clue-item.current{border-color:#75ad8a;background:#233d2d;color:#eff6ef}html[data-theme="dark"] .clue-item.done{color:#8ca994}html[data-theme="dark"] .clue-check,html[data-theme="dark"] .clue-now{color:#91c8a9}html[data-theme="dark"] .clue-item.current .clue-number{background:#55906d;color:#f1f7f0}
+
+.clue-item.solved{border-color:#62a879;background:#dff0e4;color:#245338;box-shadow:inset 3px 0 #62a879}
+html[data-theme="dark"] .clue-item.solved{border-color:#65a87b;background:#294b35;color:#e2f3e5;box-shadow:inset 3px 0 #79c08e}
+html[data-theme="dark"] .clue-item.solved .clue-number{background:#55906d;color:#f1f7f0}
+
+.setup-alert{margin:18px 0;padding:12px 14px;border:1px solid #7cae87;border-radius:6px;background:#e8f3e8;color:#294c35;font-size:12px;line-height:1.5}
+html[data-theme="dark"] .setup-alert{background:#223d2b;color:#dff0e2;border-color:#497858}
+.award-buttons select{width:126px;min-width:0;height:28px;padding:3px 6px;font-size:10px}
+html[data-theme="dark"] .award-buttons select{background:#14231d;color:#e6eee5;border-color:#405a49}
+@media(max-width:600px){.award-row{align-items:flex-start;gap:9px;flex-direction:column}.award-buttons{width:100%;flex-wrap:wrap}.award-buttons select{flex:1;width:auto;min-width:100px}}

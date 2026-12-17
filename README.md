@@ -13,19 +13,25 @@ npm install --prefix frontend
 npm run dev
 ```
 
-Open `http://localhost:5173` for the game. For phones on the same Wi-Fi, open the computer's LAN address on port `5173`; set `CLIENT_ORIGIN` on the backend to the frontend's reachable origin when necessary. The backend runs on port `3001`; opening it directly redirects to the frontend during local play. For hosted play, deploy the frontend and backend with a reachable WebSocket connection and configure `VITE_API_URL` to the backend URL and `CLIENT_ORIGIN` to the frontend origin.
+Open `http://localhost:5173` on the computer running the game. For phones on the same Wi-Fi, open that computer's LAN address on port `5173`; the app uses the same hostname for the game server on port `3001`. Allow both ports through the computer's firewall. For hosted play, configure `VITE_API_URL` to the reachable backend URL and `CLIENT_ORIGIN` to the frontend origin or comma-separated allowed origins.
 
 ## Play
 
-Create or join a room using a temporary name and code. The host configures two or more teams, assigns players (at least two players per team), and can randomize assignments. Select one or more categories, set a 15–180 second timer (60 by default), and start. The describer rotates within each team. Each turn has five words and the team can score up to 10 points. A correct spelling earns two points automatically from the submitted guesses; the host reviews and can give zero, one, or two points per word. The first solo team to 20 or more wins. A tie after all teams have played into the target score triggers sudden death between tied teams. Each tied team gets a further turn; the highest score wins, and equal scores repeat sudden death.
+Create or join a room using a temporary name and code. Use **Leave room** in the header or the Zanka logo to return to the home screen and leave the room. The host can set up two to six teams; each team needs at least two players, and every player—including the host—must be assigned to exactly one team before starting. Teams may have different sizes. Select categories with at least five unique words, set a 15 to 180 second timer (60 by default), and start. Teams take turns in order, and each team rotates its describer independently after every team has taken a turn.
+
+Each turn has five words and a team can score up to 10 points. The describer and opposing teams see the words and live solved status. Every other player on the active team gets an independent guess box; the backend accepts guesses only from those teammates, checks exact answers, and broadcasts each solved word once. Typing a comma or newline sends that completed guess immediately, so active teammates see the live guesses and solved progress without refreshing. When ready, each guesser selects **Submit guesses**; the turn moves straight to host review once all connected guessers on the active team have submitted. The player's team is shown in the page header. Exact answers earn two points automatically. During review, the host matches misspelled answers to words and can award zero, one, or two points; an unmatched word cannot score. The first team to reach 20 or more wins after every team has taken its turn. A tie triggers sudden death between tied teams. Each tied team gets another turn; the higher score wins, and equal scores repeat sudden death.
 
 ## Words and administration
 
-Use **Admin** to edit categories. The starter categories and words are Moroccan Darija written in Latin characters and Arabizi numbers. Darija Latin spelling varies and has no single official standard, so this starter list picks one spelling for each word to match the game's exact spelling check. Categories are stored in `backend/data/categories.json`; the admin API is intentionally open as requested. The describer sees all five words on their device. Guessers keep one answer box open for the whole turn and separate answers with commas or new lines; they see a live count of exact matches, while the answer words stay hidden from them. Once time is up, the host reviews each guess and awards zero, one, or two points.
+Use **Admin** to edit categories. The starter categories and words are Moroccan Darija written in Latin characters and Arabizi numbers. Darija Latin spelling varies and has no single official standard, so this starter list picks one spelling for each word to match the game's exact spelling check. Categories are stored in `backend/data/categories.json`; the admin API is intentionally open as requested. Players can refresh or reconnect to restore their room and live timer while the server is running. Disconnected players remain in the room for 30 seconds so they can reconnect.
+
+## Tests
+
+Run `npm test` from the project folder. Tests cover team counts, assignment validation, uneven describer rotation, scoring, regular-match completion, sudden death, live guess permissions and synchronization, timer expiry, and reconnecting a host during a turn.
 
 ## Initial foundation notes
 
-- Room and player state currently lives in server memory, so a restart clears active games.
+- Room, player, and reconnect-token state currently lives in server memory, so a server restart clears active games and sessions.
 - Players on a local network can play across browsers; production hosting needs a public backend that allows WebSocket traffic and a configured frontend origin.
 - Admin controls are open. Deploy the admin API only where that is acceptable.
 - Temporary session names are not checked for duplicates.
